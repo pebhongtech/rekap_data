@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#e9f4ed">
+  <title>Ruang Tertib — Rekap Warga</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Ruang Tertib, beranda">
+        <span class="brand-mark">rt</span>
+        <span><strong>ruang<span>tertib</span></strong><small>community desk</small></span>
+      </a>
+
+      <p class="nav-caption">MENU UTAMA</p>
+      <nav class="side-nav" aria-label="Navigasi utama">
+        <button class="nav-link active" data-view="dashboard"><span class="nav-icon">⌂</span>Dashboard</button>
+        <button class="nav-link" data-view="records"><span class="nav-icon">▤</span>Data rekap</button>
+      </nav>
+
+      <p class="nav-caption category-caption">KATEGORI</p>
+      <nav class="side-nav" aria-label="Kategori data">
+        <button class="nav-link category-link" data-view="records" data-category="violations">
+          <span class="category-dot dot-orange"></span>Pelanggaran
+          <span class="nav-count" id="sidebar-violations">0</span>
+        </button>
+        <button class="nav-link category-link" data-view="records" data-category="permits">
+          <span class="category-dot dot-green"></span>Perizinan
+          <span class="nav-count" id="sidebar-permits">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-note">
+        <span class="note-spark">✳</span>
+        <strong>Ruang yang nyaman</strong>
+        <p>Dimulai dari pencatatan yang rapi dan terbuka.</p>
+      </div>
+      <div class="sidebar-profile">
+        <div class="avatar">AD</div>
+        <div><strong>Admin komplek</strong><small>Pengelola data</small></div>
+        <span class="profile-more">···</span>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Buka menu">☰</button>
+        <div class="breadcrumb"><span>Ruang Tertib</span><b>/</b><strong id="breadcrumb-current">Dashboard</strong></div>
+        <div class="topbar-actions">
+          <span class="today-label" id="today-label"></span>
+          <button class="button button-outline" id="export-button" title="Unduh data yang sedang dibuka sebagai CSV">
+            <span>↓</span> Ekspor CSV
+          </button>
+          <button class="button button-primary" id="add-button"><span class="plus">+</span> Tambah data</button>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <section class="view-panel" id="dashboard-view">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow"><span class="live-dot"></span> RINGKASAN KOMPLEK</p>
+              <h1>Selamat datang, Admin <span class="wave">✳</span></h1>
+              <p class="heading-copy">Pantau laporan dan perizinan warga dalam satu tempat.</p>
+            </div>
+            <div class="date-chip"><span>◷</span><span id="current-date"></span></div>
+          </div>
+
+          <div class="metric-grid">
+            <article class="metric-card metric-total">
+              <div class="metric-top"><span>Total catatan</span><span class="metric-icon">▤</span></div>
+              <strong class="metric-value" id="metric-total">0</strong>
+              <span class="metric-foot">seluruh data tercatat</span>
+              <span class="metric-orb orb-one"></span>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span>Pelanggaran</span><span class="metric-icon orange-icon">!</span></div>
+              <strong class="metric-value" id="metric-violations">0</strong>
+              <span class="metric-foot"><span class="foot-dot orange-dot"></span> laporan warga</span>
+              <span class="metric-mini" id="metric-violation-share">0% dari catatan</span>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span>Perizinan</span><span class="metric-icon green-icon">✓</span></div>
+              <strong class="metric-value" id="metric-permits">0</strong>
+              <span class="metric-foot"><span class="foot-dot"></span> permohonan izin</span>
+              <span class="metric-mini" id="metric-permit-share">0% dari catatan</span>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span>Komplek terdata</span><span class="metric-icon purple-icon">⌖</span></div>
+              <strong class="metric-value" id="metric-complexes">0</strong>
+              <span class="metric-foot">wilayah dengan catatan</span>
+              <span class="metric-mini">berdasarkan data tersimpan</span>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="panel activity-panel">
+              <div class="panel-heading">
+                <div><p class="eyebrow">AKTIVITAS</p><h2>Ringkasan pelanggaran</h2></div>
+                <button class="text-button" data-go="violations">Lihat semua <span>→</span></button>
+              </div>
+              <p class="panel-subtitle">Jumlah laporan berdasarkan jenis pelanggaran.</p>
+              <div class="bar-chart" id="violation-chart"></div>
+              <div class="chart-foot"><span class="chart-legend"></span> Jumlah laporan</div>
+            </section>
+            <section class="panel quick-panel">
+              <div class="panel-heading">
+                <div><p class="eyebrow">AKSES CEPAT</p><h2>Tambah catatan</h2></div>
+                <span class="quick-icon">✳</span>
+              </div>
+              <p class="panel-subtitle">Pilih jenis catatan yang ingin ditambahkan.</p>
+              <button class="quick-action" data-add-category="violations">
+                <span class="quick-action-icon quick-orange">!</span>
+                <span><strong>Laporan pelanggaran</strong><small>Catat kejadian dan lampirkan foto</small></span>
+                <b>→</b>
+              </button>
+              <button class="quick-action" data-add-category="permits">
+                <span class="quick-action-icon quick-green">✓</span>
+                <span><strong>Permohonan perizinan</strong><small>Rekap izin dan estimasi waktu</small></span>
+                <b>→</b>
+              </button>
+              <div class="privacy-note"><span>⌑</span> Data tersimpan di perangkat ini</div>
+            </section>
+          </div>
+
+          <section class="panel recent-panel">
+            <div class="panel-heading">
+              <div><p class="eyebrow">TERBARU</p><h2>Catatan terakhir</h2></div>
+              <button class="text-button" data-go="records">Buka data rekap <span>→</span></button>
+            </div>
+            <div class="recent-list" id="recent-list"></div>
+          </section>
+          <footer class="page-footer"><span>Ruang Tertib</span><span>Kelola dengan rapi, hidup bertetangga lebih nyaman.</span></footer>
+        </section>
+
+        <section class="view-panel hidden" id="records-view">
+          <div class="page-heading records-heading">
+            <div>
+              <p class="eyebrow"><span class="live-dot"></span> PUSAT DATA</p>
+              <h1 id="records-title">Data rekap</h1>
+              <p class="heading-copy">Kelola dan temukan catatan komplek dengan mudah.</p>
+            </div>
+            <div class="records-heading-badge"><span class="live-dot"></span> Tersimpan otomatis</div>
+          </div>
+          <section class="panel records-panel">
+            <div class="records-toolbar">
+              <div class="tab-list" role="tablist" aria-label="Jenis rekap">
+                <button class="tab-button active" id="tab-violations" data-category="violations" role="tab" aria-selected="true">Pelanggaran <span id="tab-violation-count">0</span></button>
+                <button class="tab-button" id="tab-permits" data-category="permits" role="tab" aria-selected="false">Perizinan <span id="tab-permit-count">0</span></button>
+              </div>
+              <div class="table-tools">
+                <label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Cari nama, komplek..." aria-label="Cari data"></label>
+                <button class="button button-primary" id="table-add-button"><span class="plus">+</span> Tambah</button>
+              </div>
+            </div>
+            <div class="table-caption"><span id="table-caption">Daftar laporan pelanggaran warga</span><span id="table-count">0 data</span></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead id="table-head"></thead>
+                <tbody id="table-body"></tbody>
+              </table>
+            </div>
+            <div class="empty-state hidden" id="empty-state">
+              <span class="empty-illustration">⌕</span>
+              <strong>Belum ada data ditemukan</strong>
+              <p>Coba ubah kata pencarian atau tambahkan catatan baru.</p>
+              <button class="button button-primary" id="empty-add-button"><span class="plus">+</span> Tambah catatan</button>
+            </div>
+            <div class="table-footer"><span>Menampilkan <strong id="showing-count">0</strong> catatan</span><span>Nomor diperbarui otomatis</span></div>
+          </section>
+          <footer class="page-footer"><span>Ruang Tertib</span><span>Data contoh dapat diubah atau dihapus sesuai kebutuhan.</span></footer>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modal-backdrop">
+    <section class="record-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-heading">
+        <div><p class="eyebrow">FORMULIR DATA</p><h2 id="modal-title">Tambah catatan</h2></div>
+        <button class="modal-close" id="modal-close" aria-label="Tutup">×</button>
+      </div>
+      <p class="modal-description" id="modal-description"></p>
+      <form id="record-form">
+        <div id="form-fields" class="form-grid"></div>
+        <div class="photo-preview hidden" id="photo-preview-wrap">
+          <img id="photo-preview" alt="Pratinjau foto kejadian">
+          <button type="button" class="remove-photo" id="remove-photo">Hapus foto</button>
+        </div>
+        <p class="form-error hidden" id="form-error" role="alert"></p>
+        <div class="modal-actions">
+          <button type="button" class="button button-outline" id="cancel-button">Batal</button>
+          <button type="submit" class="button button-primary" id="save-button">Simpan catatan</button>
+        </div>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
