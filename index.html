@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#e9f4ed">
-  <title>Ruang Tertib — Rekap Warga</title>
+  <title>KEAMANAN & KETERTIBAN</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -34,11 +34,11 @@
     <symbol id="icon-user-minus" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 13-3M16 18h6"/></symbol>
     <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
   </svg>
-  <div class="app-shell">
+  <div class="app-shell hidden" id="app-shell">
     <aside class="sidebar" id="sidebar">
       <a class="brand" href="#" aria-label="Ruang Tertib, beranda">
         <span class="brand-mark">rt</span>
-        <span><strong>ruang<span>tertib</span></strong><small>community desk</small></span>
+        <span><strong>DATA<span>TATIB</span></strong><small>Kamtib Comunity</small></span>
       </a>
 
       <p class="nav-caption">MENU UTAMA</p>
@@ -55,6 +55,10 @@
           <svg class="nav-icon category-symbol orange-icon" aria-hidden="true"><use href="#icon-alert"></use></svg>Pelanggaran
           <span class="nav-count" id="sidebar-violations">0</span>
         </button>
+        <button class="nav-link category-link" data-view="records" data-category="madrasahViolations">
+          <svg class="nav-icon category-symbol orange-icon" aria-hidden="true"><use href="#icon-clipboard"></use></svg>Madrasah
+          <span class="nav-count" id="sidebar-madrasah">0</span>
+        </button>
         <button class="nav-link category-link" data-view="records" data-category="permits">
           <svg class="nav-icon category-symbol green-icon" aria-hidden="true"><use href="#icon-shield-check"></use></svg>Perizinan
           <span class="nav-count" id="sidebar-permits">0</span>
@@ -63,20 +67,24 @@
 
       <div class="sidebar-note">
         <span class="note-spark"><svg class="ui-icon" aria-hidden="true"><use href="#icon-sparkles"></use></svg></span>
-        <strong>Ruang yang nyaman</strong>
+        <strong>DAMAI & SEJAHTERA</strong>
         <p>Dimulai dari pencatatan yang rapi dan terbuka.</p>
       </div>
       <div class="sidebar-profile">
         <div class="avatar" id="sidebar-avatar">AD</div>
-        <div><strong id="sidebar-admin-name">Admin komplek</strong><small id="sidebar-admin-role">Pengelola data</small></div>
+        <div class="sidebar-profile-copy"><strong id="sidebar-admin-name">Admin</strong><small id="sidebar-admin-role">Pengelola data</small></div>
         <button class="profile-more" id="profile-shortcut" aria-label="Kelola profil" title="Kelola profil"><svg class="ui-icon" aria-hidden="true"><use href="#icon-ellipsis"></use></svg></button>
+        <button class="logout-button" id="logout-button" aria-label="Ganti peran" title="Kembali ke pilihan peran"><svg class="ui-icon" aria-hidden="true"><use href="#icon-refresh"></use></svg></button>
       </div>
     </aside>
 
     <main class="main-area">
       <header class="topbar">
         <button class="mobile-menu" id="mobile-menu" aria-label="Buka menu"><svg class="ui-icon" aria-hidden="true"><use href="#icon-menu"></use></svg></button>
-        <div class="breadcrumb"><span>Ruang Tertib</span><b>/</b><strong id="breadcrumb-current">Dashboard</strong></div>
+        <div class="breadcrumb">
+          <button type="button" class="back-button" id="back-button" aria-label="Kembali ke halaman sebelumnya" title="Belum ada halaman sebelumnya" disabled><svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></button>
+          <span class="breadcrumb-root">Ruang Tertib</span><b class="breadcrumb-separator">/</b><strong id="breadcrumb-current">Dashboard</strong>
+        </div>
         <div class="topbar-actions">
           <span class="today-label" id="today-label"></span>
           <button class="button button-outline" id="import-button" title="Pilih workbook XLSX untuk diimpor ke penyimpanan browser">
@@ -98,59 +106,68 @@
           <div class="page-heading">
             <div>
               <p class="eyebrow"><span class="live-dot"></span> RINGKASAN KOMPLEK</p>
-              <h1>Selamat datang, Admin <span class="wave"><svg class="ui-icon" aria-hidden="true"><use href="#icon-sparkles"></use></svg></span></h1>
-              <p class="heading-copy">Pantau laporan dan perizinan warga dalam satu tempat.</p>
+              <h1 id="page-welcome-title">Selamat datang, Admin <span class="wave"><svg class="ui-icon" aria-hidden="true"><use href="#icon-sparkles"></use></svg></span></h1>
+              <p class="heading-copy" id="page-welcome-copy">Pantau laporan dan perizinan warga dalam satu tempat.</p>
             </div>
-            <div class="date-chip"><svg class="ui-icon" aria-hidden="true"><use href="#icon-calendar"></use></svg><span id="current-date"></span></div>
+            <div class="dashboard-heading-actions">
+              <button type="button" class="button button-outline button-small quick-actions-show hidden" id="quick-actions-show" aria-controls="quick-actions-panel" aria-expanded="false"><svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg> Tampilkan akses cepat</button>
+              <div class="date-chip"><svg class="ui-icon" aria-hidden="true"><use href="#icon-calendar"></use></svg><span id="current-date"></span></div>
+            </div>
           </div>
 
           <div class="metric-grid">
-            <article class="metric-card metric-total">
-              <div class="metric-top"><span>Total catatan</span><span class="metric-icon"><svg class="ui-icon" aria-hidden="true"><use href="#icon-clipboard"></use></svg></span></div>
+            <button type="button" class="metric-card metric-total metric-card-action" data-dashboard-action="records" aria-label="Buka data rekap">
+              <span class="metric-top"><span>Total catatan</span><span class="metric-icon"><svg class="ui-icon" aria-hidden="true"><use href="#icon-clipboard"></use></svg></span></span>
               <strong class="metric-value" id="metric-total">0</strong>
               <span class="metric-foot">seluruh data tercatat</span>
               <span class="metric-orb orb-one"></span>
-            </article>
-            <article class="metric-card">
-              <div class="metric-top"><span>Pelanggaran</span><span class="metric-icon orange-icon"><svg class="ui-icon" aria-hidden="true"><use href="#icon-alert"></use></svg></span></div>
+            </button>
+            <button type="button" class="metric-card metric-card-action" data-dashboard-action="violations" aria-label="Buka rekap pelanggaran">
+              <span class="metric-top"><span>Pelanggaran</span><span class="metric-icon orange-icon"><svg class="ui-icon" aria-hidden="true"><use href="#icon-alert"></use></svg></span></span>
               <strong class="metric-value" id="metric-violations">0</strong>
-              <span class="metric-foot"><span class="foot-dot orange-dot"></span> laporan warga</span>
+              <span class="metric-foot"><span class="foot-dot orange-dot"></span> laporan santri</span>
               <span class="metric-mini" id="metric-violation-share">0% dari catatan</span>
-            </article>
-            <article class="metric-card">
-              <div class="metric-top"><span>Perizinan</span><span class="metric-icon green-icon"><svg class="ui-icon" aria-hidden="true"><use href="#icon-shield-check"></use></svg></span></div>
+            </button>
+            <button type="button" class="metric-card metric-card-action" data-dashboard-action="permits" aria-label="Buka rekap perizinan">
+              <span class="metric-top"><span>Perizinan</span><span class="metric-icon green-icon"><svg class="ui-icon" aria-hidden="true"><use href="#icon-shield-check"></use></svg></span></span>
               <strong class="metric-value" id="metric-permits">0</strong>
-              <span class="metric-foot"><span class="foot-dot"></span> permohonan izin</span>
+              <span class="metric-foot"><span class="foot-dot"></span> permintaan izin</span>
               <span class="metric-mini" id="metric-permit-share">0% dari catatan</span>
-            </article>
-            <article class="metric-card">
-              <div class="metric-top"><span>Total komplek</span><span class="metric-icon purple-icon"><svg class="ui-icon" aria-hidden="true"><use href="#icon-buildings"></use></svg></span></div>
+            </button>
+            <button type="button" class="metric-card metric-card-action" data-dashboard-action="complexes" aria-label="Buka pengelolaan komplek">
+              <span class="metric-top"><span>Total komplek</span><span class="metric-icon purple-icon"><svg class="ui-icon" aria-hidden="true"><use href="#icon-buildings"></use></svg></span></span>
               <strong class="metric-value" id="metric-complexes">0</strong>
-              <span class="metric-foot">wilayah tersedia</span>
+              <span class="metric-foot">daftar tersedia</span>
               <span class="metric-mini">daftar komplek terdaftar</span>
-            </article>
+            </button>
           </div>
 
-          <div class="dashboard-grid">
+          <div class="dashboard-grid" id="dashboard-grid">
             <section class="panel activity-panel">
               <div class="panel-heading">
-                <div><p class="eyebrow">SEBARAN WILAYAH</p><h2>Pelanggaran per komplek</h2></div>
+                <div><p class="eyebrow">DAFTAR KOMPLEK</p><h2 id="complex-chart-title">Pelanggaran per komplek</h2></div>
                 <select class="compact-select" id="complex-chart-filter" aria-label="Filter komplek pada chart">
                   <option value="all">Semua komplek</option>
                 </select>
               </div>
-              <p class="panel-subtitle">Perbandingan jumlah laporan di setiap komplek.</p>
+              <p class="panel-subtitle" id="complex-chart-description">Perbandingan jumlah laporan di setiap komplek.</p>
               <div class="complex-chart-layout">
                 <div class="donut-chart" id="complex-donut" role="img" aria-label="Diagram pelanggaran per komplek"></div>
                 <div class="donut-center" id="donut-total"><strong>0</strong><small>laporan</small></div>
                 <div class="chart-legend-list" id="complex-legend"></div>
               </div>
+              <div class="complex-chart-summary hidden" id="complex-chart-summary" aria-live="polite">
+                <div class="complex-chart-stat"><span>Pelanggaran komplek</span><strong id="complex-summary-violation-total">0</strong></div>
+                <div class="complex-chart-stat"><span>Pelanggaran Madrasah</span><strong id="complex-summary-madrasah-total">0</strong></div>
+                <div class="complex-chart-stat"><span>Perizinan</span><strong id="complex-summary-permit-total">0</strong></div>
+              </div>
+              <button type="button" class="text-button complex-records-button hidden" id="complex-records-button"><span id="complex-records-button-label">Buka rekap komplek</span><svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></button>
               <div class="bar-chart" id="violation-chart"></div>
             </section>
-            <section class="panel quick-panel">
+            <section class="panel quick-panel" id="quick-actions-panel" aria-labelledby="quick-actions-title">
               <div class="panel-heading">
-                <div><p class="eyebrow">AKSES CEPAT</p><h2>Tambah catatan</h2></div>
-                <span class="quick-icon"><svg class="ui-icon" aria-hidden="true"><use href="#icon-sparkles"></use></svg></span>
+                <div><p class="eyebrow">AKSES CEPAT</p><h2 id="quick-actions-title">Tambah catatan</h2></div>
+                <button type="button" class="button button-outline button-small quick-actions-hide" id="quick-actions-hide" aria-controls="quick-actions-panel" aria-expanded="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg> Sembunyikan</button>
               </div>
               <p class="panel-subtitle">Pilih jenis catatan yang ingin ditambahkan.</p>
               <button class="quick-action" data-add-category="violations">
@@ -160,7 +177,7 @@
               </button>
               <button class="quick-action" data-add-category="permits">
                 <span class="quick-action-icon quick-green"><svg class="ui-icon" aria-hidden="true"><use href="#icon-shield-check"></use></svg></span>
-                <span><strong>Permohonan perizinan</strong><small>Rekap izin dan estimasi waktu</small></span>
+                <span><strong>Keperluan perizinan</strong><small>Rekap izin dan estimasi waktu</small></span>
                 <svg class="quick-action-arrow" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
               </button>
               <div class="privacy-note"><svg class="ui-icon" aria-hidden="true"><use href="#icon-lock"></use></svg> Data tersimpan di perangkat ini</div>
@@ -174,7 +191,7 @@
             </div>
             <div class="recent-list" id="recent-list"></div>
           </section>
-          <footer class="page-footer"><span>Ruang Tertib</span><span>Kelola dengan rapi, hidup bertetangga lebih nyaman.</span></footer>
+          <footer class="page-footer"><span>DATA TATIB</span><span>Kelola dengan aman, Ciptakan naungan Damai.</span></footer>
         </section>
 
         <section class="view-panel hidden" id="summary-view">
@@ -188,7 +205,7 @@
           </div>
           <section class="panel monthly-panel">
             <div class="panel-heading monthly-heading">
-              <div><p class="eyebrow">REKAP PELANGGARAN</p><h2>Rekap pelanggaran per warga</h2><p class="panel-subtitle">Nama yang sama digabungkan dan diurutkan dari jumlah terbanyak.</p></div>
+              <div><p class="eyebrow">REKAP PELANGGARAN</p><h2>Rekap pelanggaran per Santri</h2><p class="panel-subtitle">Nama yang sama digabungkan dan diurutkan dari jumlah terbanyak.</p></div>
               <div class="monthly-tools">
                 <label class="filter-label">Periode<select id="monthly-period"><option value="month">Per bulan</option><option value="all">Semua waktu</option></select></label>
                 <label class="filter-label">Bulan<input type="month" id="monthly-filter"></label>
@@ -203,7 +220,7 @@
                   <span class="monthly-stat-note">pada periode ini</span>
                 </article>
                 <article class="monthly-stat">
-                  <span class="monthly-stat-label">Warga tercatat</span>
+                  <span class="monthly-stat-label">Santri tercatat</span>
                   <strong class="monthly-stat-value" id="monthly-resident-count">0</strong>
                   <span class="monthly-stat-note">nama unik</span>
                 </article>
@@ -215,56 +232,155 @@
               </div>
               <section class="monthly-chart-card" aria-labelledby="monthly-chart-title">
                 <div class="monthly-chart-heading">
-                  <div><p class="eyebrow">PERLU DIPERHATIKAN</p><h3 id="monthly-chart-title">Warga dengan laporan terbanyak</h3></div>
+                  <div><p class="eyebrow">PERLU DIPERHATIKAN</p><h3 id="monthly-chart-title">Santri dengan laporan Pelanggaran terbanyak</h3></div>
                   <span class="monthly-chart-count" id="monthly-chart-count"></span>
                 </div>
-                <div class="monthly-chart" id="monthly-chart" role="list" aria-label="Lima warga dengan jumlah laporan terbanyak"></div>
+                <div class="monthly-chart" id="monthly-chart" role="list" aria-label="Lima santri dengan jumlah laporan terbanyak"></div>
               </section>
             </div>
             <div class="monthly-details hidden" id="monthly-details">
-              <div class="monthly-details-heading"><h3>Rincian semua warga</h3><span id="monthly-detail-count"></span></div>
+              <div class="monthly-details-heading"><h3>Rincian semua santri</h3><span id="monthly-detail-count"></span></div>
               <div class="table-wrap">
                 <table class="data-table summary-table">
-                  <thead><tr><th>Peringkat</th><th>Nama warga</th><th>Komplek</th><th>Total</th><th>Jenis pelanggaran</th><th>Terakhir tercatat</th></tr></thead>
+                  <thead><tr><th>Peringkat</th><th>Nama santri</th><th>Komplek</th><th>Total</th><th>Jenis pelanggaran</th><th>Terakhir tercatat</th></tr></thead>
                   <tbody id="monthly-summary-body"></tbody>
                 </table>
               </div>
             </div>
             <div class="empty-summary hidden" id="monthly-empty">Belum ada pelanggaran untuk bulan dan komplek yang dipilih.</div>
           </section>
-          <footer class="page-footer"><span>Ruang Tertib</span><span>Gunakan ringkasan untuk evaluasi data secara berkala.</span></footer>
+          <footer class="page-footer"><span>DATA TATIB</span><span>Gunakan ringkasan untuk evaluasi data secara berkala.</span></footer>
+        </section>
+
+        <section class="view-panel hidden" id="user-workspace-view">
+          <div class="page-heading records-heading">
+            <div>
+              <p class="eyebrow"><span class="live-dot"></span> FORMULIR INPUT</p>
+              <h1 id="workspace-title">Input data</h1>
+              <p class="heading-copy" id="workspace-description"></p>
+            </div>
+          </div>
+          <div class="prep-warning" role="note"><svg class="ui-icon" aria-hidden="true"><use href="#icon-alert"></use></svg><span><strong>Mode persiapan.</strong> Pilihan peran ini hanya pratinjau tampilan dan belum mengamankan data. Login dan pembatasan akses sungguhan memerlukan backend.</span></div>
+          <nav class="mentor-workspace-tabs hidden" id="mentor-workspace-tabs" role="tablist" aria-label="Halaman kerja pengguna">
+            <button type="button" class="mentor-workspace-tab active" id="mentor-request-tab" data-workspace-panel="request" role="tab" aria-selected="true" aria-controls="mentor-request-panel"><svg class="ui-icon" aria-hidden="true"><use href="#icon-plus"></use></svg><span id="workspace-request-tab-label">Ajukan izin</span></button>
+            <button type="button" class="mentor-workspace-tab" id="mentor-permits-tab" data-workspace-panel="records" role="tab" aria-selected="false" aria-controls="mentor-permits-panel"><svg class="ui-icon" aria-hidden="true"><use href="#icon-clipboard"></use></svg><span id="workspace-records-tab-label">Rekap perizinan</span><span class="mentor-tab-count" id="mentor-permit-count">0</span></button>
+          </nav>
+          <div id="mentor-request-panel" role="tabpanel" aria-labelledby="mentor-request-tab">
+          <section class="panel mentor-directory hidden" id="mentor-directory" aria-labelledby="mentor-directory-title">
+            <div class="mentor-directory-heading">
+              <div>
+                <p class="eyebrow">DIREKTORI BACA SAJA</p>
+                <h2 id="mentor-directory-title">Daftar santri per komplek</h2>
+                <p class="panel-subtitle">Pilih nama santri sebelum mengisi permohonan izin. Data nama dan komplek hanya dapat dikelola Admin.</p>
+              </div>
+              <span class="mentor-directory-count" id="mentor-resident-count">0 santri</span>
+            </div>
+            <div class="mentor-directory-tools">
+              <label class="search-box mentor-search"><svg class="ui-icon" aria-hidden="true"><use href="#icon-search"></use></svg><input id="mentor-resident-search" type="search" placeholder="Cari nama santri..." aria-label="Cari nama santri"></label>
+              <label class="filter-label mentor-complex-filter">Komplek<select id="mentor-complex-filter" aria-label="Filter daftar santri berdasarkan komplek"><option value="all">Semua komplek</option></select></label>
+            </div>
+            <div class="mentor-resident-list" id="mentor-resident-list" aria-live="polite"></div>
+            <div class="mentor-directory-empty hidden" id="mentor-resident-empty">
+              <span class="empty-illustration"><svg class="ui-icon" aria-hidden="true"><use href="#icon-user"></use></svg></span>
+              <strong>Santri tidak ditemukan</strong>
+              <p>Ubah pencarian atau minta Admin memperbarui daftar santri di menu Kelola komplek.</p>
+            </div>
+          </section>
+          <section class="panel input-panel">
+            <div class="panel-heading input-panel-heading">
+              <div><p class="eyebrow">INPUT PER INDIVIDU</p><h2 id="workspace-form-title">Tambah data</h2><p class="panel-subtitle" id="workspace-form-hint"></p></div>
+            </div>
+            <section class="mentor-permit-history hidden" id="mentor-permit-history" aria-labelledby="mentor-history-title" aria-live="polite">
+              <div class="mentor-permit-heading">
+                <div><p class="eyebrow">RIWAYAT SANTRI TERPILIH</p><h3 id="mentor-history-title"></h3></div>
+                <span class="read-only-badge"><svg class="ui-icon" aria-hidden="true"><use href="#icon-lock"></use></svg> Baca saja</span>
+              </div>
+              <div class="mentor-permit-history-list" id="mentor-permit-history-list"></div>
+            </section>
+            <form id="workspace-form" class="workspace-form">
+              <div id="workspace-fields" class="form-grid"></div>
+              <p class="form-error hidden" id="workspace-form-error" role="alert"></p>
+              <div class="modal-actions">
+                <button type="submit" class="button button-primary" id="workspace-save-button"><svg class="ui-icon" aria-hidden="true"><use href="#icon-plus"></use></svg> Simpan input</button>
+              </div>
+            </form>
+          </section>
+          <section class="panel input-panel">
+            <div class="panel-heading input-panel-heading">
+              <div><p class="eyebrow">INPUT DARI FILE</p><h2>Impor spreadsheet</h2><p class="panel-subtitle">Pilih file XLSX, XLS, atau CSV dengan judul kolom yang sesuai.</p></div>
+              <svg class="ui-icon input-panel-icon" aria-hidden="true"><use href="#icon-upload"></use></svg>
+            </div>
+            <div class="workspace-upload">
+              <label class="upload-dropzone" for="workspace-file">
+                <svg class="ui-icon" aria-hidden="true"><use href="#icon-upload"></use></svg>
+                <span><strong>Pilih file spreadsheet</strong><small id="workspace-file-hint"></small></span>
+                <input id="workspace-file" type="file" accept=".xlsx,.xls,.csv">
+              </label>
+              <button type="button" class="button button-primary" id="workspace-import-button" disabled>Impor data</button>
+            </div>
+            <p class="form-hint workspace-file-name" id="workspace-file-name">File dibaca di browser dan perlu diperiksa sebelum disimpan.</p>
+          </section>
+          </div>
+          <section class="panel mentor-permits-panel hidden" id="mentor-permits-panel" role="tabpanel" aria-labelledby="mentor-permits-tab">
+            <div class="mentor-permits-heading">
+              <div>
+                <p class="eyebrow">PUSAT INFORMASI</p>
+                <h2 id="workspace-records-title">Rekap seluruh perizinan</h2>
+                <p class="panel-subtitle" id="workspace-records-description">Pantau permohonan dari semua komplek dan status prosesnya. Mentor hanya dapat melihat; persetujuan dilakukan Admin.</p>
+              </div>
+              <span class="read-only-badge"><svg class="ui-icon" aria-hidden="true"><use href="#icon-lock"></use></svg> Baca saja</span>
+            </div>
+            <div class="mentor-permits-toolbar" id="mentor-permits-toolbar">
+              <label class="search-box mentor-permits-search"><svg class="ui-icon" aria-hidden="true"><use href="#icon-search"></use></svg><input id="mentor-permits-search" type="search" placeholder="Cari nama atau keterangan izin..." aria-label="Cari seluruh data perizinan"></label>
+              <label class="filter-label">Komplek<select id="mentor-permits-complex-filter" aria-label="Filter data berdasarkan komplek"><option value="all">Semua komplek</option></select></label>
+              <label class="filter-label" id="mentor-permits-status-wrap">Status<select id="mentor-permits-status-filter" aria-label="Filter perizinan berdasarkan status"><option value="all">Semua status</option><option>Menunggu</option><option>Disetujui</option><option>Ditolak</option><option>Selesai</option></select></label>
+            </div>
+            <div class="table-caption mentor-permits-caption" id="mentor-permits-caption"><span id="workspace-records-caption">Daftar perizinan seluruh komplek</span><span id="mentor-permits-result-count">0 data</span></div>
+            <div class="table-wrap mentor-permits-table-wrap">
+              <table class="data-table mentor-permits-table" id="workspace-records-table" aria-label="Rekap data pengguna">
+                <thead id="mentor-permits-head"><tr><th>No</th><th>Nama santri</th><th>Komplek</th><th>Keterangan izin</th><th>Estimasi</th><th>Tanggal input</th><th>Status</th></tr></thead>
+                <tbody id="mentor-permits-body"></tbody>
+              </table>
+            </div>
+            <div class="mentor-permits-empty hidden" id="mentor-permits-empty">
+              <span class="empty-illustration"><svg class="ui-icon" aria-hidden="true"><use href="#icon-search"></use></svg></span>
+              <strong id="mentor-permits-empty-title">Belum ada data perizinan</strong>
+              <p id="mentor-permits-empty-description">Data akan muncul di sini setelah ada permohonan. Coba ubah filter atau ajukan izin baru.</p>
+              <button type="button" class="button button-primary" data-workspace-panel="request"><svg class="ui-icon" aria-hidden="true"><use href="#icon-plus"></use></svg><span id="mentor-permits-empty-action">Ajukan izin</span></button>
+            </div>
+          </section>
         </section>
 
         <section class="view-panel hidden" id="admin-view">
             <div class="page-heading records-heading">
               <div>
                 <p class="eyebrow"><span class="live-dot"></span> PENGELOLAAN ADMIN</p>
-                <h1>Kelola komplek & warga</h1>
-                <p class="heading-copy">Atur daftar komplek dan warga agar identitas tetap konsisten saat membuat laporan.</p>
+                <h1>Kelola komplek & Santri</h1>
+                <p class="heading-copy">Atur daftar komplek dan santri agar identitas tetap konsisten saat membuat laporan.</p>
               </div>
               <button class="button button-primary" id="add-resident-button"><svg class="ui-icon" aria-hidden="true"><use href="#icon-plus"></use></svg> Tambah warga</button>
             </div>
             <section class="panel admin-profile-panel">
               <div class="admin-profile-identity">
                 <div class="admin-photo" id="admin-photo-display">AD</div>
-                <div><p class="eyebrow">PROFIL PENGELOLA</p><h2 id="admin-profile-name">Admin komplek</h2><p class="admin-contact-line" id="admin-profile-contact">Lengkapi profil dan informasi kontak Anda.</p></div>
+                <div><p class="eyebrow">PROFIL PENGELOLA</p><h2 id="admin-profile-name">Admin</h2><p class="admin-contact-line" id="admin-profile-contact">Lengkapi profil dan informasi kontak Anda.</p></div>
               </div>
               <button class="button button-outline" id="edit-profile-button">Edit profil</button>
             </section>
             <div class="admin-grid">
               <section class="panel admin-section">
                 <div class="panel-heading">
-                  <div><p class="eyebrow">DAFTAR WILAYAH</p><h2>Komplek terdaftar</h2></div>
+                  <div><p class="eyebrow">DAFTAR KOMPLEK</p><h2>Komplek terdaftar</h2></div>
                   <button class="button button-outline button-small" id="add-complex-button"><svg class="ui-icon" aria-hidden="true"><use href="#icon-plus"></use></svg> Komplek</button>
                 </div>
                 <div class="complex-admin-list" id="complex-admin-list"></div>
               </section>
               <section class="panel admin-section residents-section">
                 <div class="panel-heading">
-                  <div><p class="eyebrow">DIREKTORI WARGA</p><h2>Nama paten per komplek</h2></div>
-                  <select class="compact-select" id="resident-complex-filter" aria-label="Filter daftar warga berdasarkan komplek"></select>
+                  <div><p class="eyebrow">DIREKTORI SANTRI</p><h2>Daftar Nama per komplek</h2></div>
+                  <select class="compact-select" id="resident-complex-filter" aria-label="Filter daftar santri berdasarkan komplek"></select>
                 </div>
-                <p class="panel-subtitle">Warga nonaktif tetap tersimpan pada laporan lama.</p>
+                <p class="panel-subtitle">Santri nonaktif tetap tersimpan pada laporan lama.</p>
                 <div class="resident-admin-list" id="resident-admin-list"></div>
               </section>
             </div>
@@ -284,6 +400,7 @@
             <div class="records-toolbar">
               <div class="tab-list" role="tablist" aria-label="Jenis rekap">
                 <button class="tab-button active" id="tab-violations" data-category="violations" role="tab" aria-selected="true">Pelanggaran <span id="tab-violation-count">0</span></button>
+                <button class="tab-button" id="tab-madrasah" data-category="madrasahViolations" role="tab" aria-selected="false">Madrasah <span id="tab-madrasah-count">0</span></button>
                 <button class="tab-button" id="tab-permits" data-category="permits" role="tab" aria-selected="false">Perizinan <span id="tab-permit-count">0</span></button>
               </div>
               <div class="table-tools">
@@ -292,7 +409,7 @@
                 <button class="button button-primary" id="table-add-button"><svg class="ui-icon" aria-hidden="true"><use href="#icon-plus"></use></svg> Tambah</button>
               </div>
             </div>
-            <div class="table-caption"><span id="table-caption">Daftar laporan pelanggaran warga</span><span id="table-count">0 data</span></div>
+            <div class="table-caption"><span id="table-caption">Daftar laporan pelanggaran santri</span><span id="table-count">0 data</span></div>
             <div class="table-wrap">
               <table class="data-table">
                 <thead id="table-head"></thead>
@@ -307,11 +424,39 @@
             </div>
             <div class="table-footer"><span>Menampilkan <strong id="showing-count">0</strong> catatan</span><span>Nomor diperbarui otomatis</span></div>
           </section>
-          <footer class="page-footer"><span>Ruang Tertib</span><span>Data contoh dapat diubah atau dihapus sesuai kebutuhan.</span></footer>
+          <footer class="page-footer"><span>REKAP TATIB</span><span>Data contoh dapat diubah atau dihapus sesuai kebutuhan.</span></footer>
         </section>
       </div>
     </main>
   </div>
+
+  <section class="login-screen" id="login-screen" aria-labelledby="login-title">
+    <div class="login-card">
+      <div class="login-brand"><span class="brand-mark">rt</span><span><strong>DATA<span>TATIB</span></strong><small>Kamtib Comunity</small></span></div>
+      <p class="eyebrow"><span class="live-dot"></span> AREA PENGELOLAAN</p>
+      <h1 id="login-title">Masuk ke Ruang Tertib</h1>
+      <p class="login-copy">Pilih peran untuk melihat persiapan akses aplikasi.</p>
+      <div class="prep-warning login-warning" role="note"><svg class="ui-icon" aria-hidden="true"><use href="#icon-alert"></use></svg><span><strong>Pratinjau, bukan autentikasi.</strong> Belum ada kata sandi atau akun tervalidasi. Jangan gunakan ini untuk melindungi data sungguhan.</span></div>
+      <div class="login-role-list" aria-label="Pilih peran pratinjau">
+        <button class="login-role" data-demo-role="admin" aria-pressed="false">
+          <span class="login-role-icon admin-role-icon"><svg class="ui-icon" aria-hidden="true"><use href="#icon-buildings"></use></svg></span>
+          <span><strong>Admin utama</strong><small>Kelola seluruh data dan persetujuan izin</small></span>
+          <svg class="ui-icon login-role-arrow" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+        </button>
+        <button class="login-role" data-demo-role="mentor" aria-pressed="false">
+          <span class="login-role-icon mentor-role-icon"><svg class="ui-icon" aria-hidden="true"><use href="#icon-user"></use></svg></span>
+          <span><strong>User Mentor</strong><small>Input permohonan perizinan santri</small></span>
+          <svg class="ui-icon login-role-arrow" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+        </button>
+        <button class="login-role" data-demo-role="maarif" aria-pressed="false">
+          <span class="login-role-icon maarif-role-icon"><svg class="ui-icon" aria-hidden="true"><use href="#icon-clipboard"></use></svg></span>
+          <span><strong>User Ma’arif</strong><small>Input pelanggaran di bagian Madrasah</small></span>
+          <svg class="ui-icon login-role-arrow" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+        </button>
+      </div>
+      <p class="login-footnote"><svg class="ui-icon" aria-hidden="true"><use href="#icon-lock"></use></svg> Login aman akan dihubungkan ke backend pada tahap berikutnya.</p>
+    </div>
+  </section>
 
   <div class="modal-backdrop hidden" id="admin-modal-backdrop">
     <section class="record-modal" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
@@ -358,6 +503,8 @@
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-  <script src="script.js"></script>
+  <script src="js/workspace.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
